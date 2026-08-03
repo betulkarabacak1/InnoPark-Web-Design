@@ -1,0 +1,115 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform var(--speed) var(--ease-premium),
+    box-shadow var(--speed) var(--ease-premium),
+    background-color var(--speed) var(--ease-out),
+    border-color var(--speed) var(--ease-out),
+    color var(--speed) var(--ease-out);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.icon {
+  transition: transform var(--speed) var(--ease-out);
+}
+
+.button:hover .icon {
+  transform: translateX(3px);
+}
+
+/* Primary — gradient fill, works on light or dark grounds */
+
+.solid {
+  background: var(--gradient-signature);
+  color: #fff;
+  box-shadow: 0 8px 24px -6px rgba(91, 91, 246, 0.45);
+}
+
+.solid:hover {
+  box-shadow: var(--glow-indigo);
+}
+
+/* On light surfaces */
+
+.outline {
+  border-color: var(--border-light-strong);
+  color: var(--ink-900);
+  background: var(--white);
+}
+
+.outline:hover {
+  border-color: var(--accent-indigo);
+  color: var(--accent-indigo);
+}
+
+/* On dark surfaces */
+
+.solidDark {
+  background: var(--frost-100);
+  color: var(--void-950);
+}
+
+.solidDark:hover {
+  background: #fff;
+  box-shadow: 0 8px 30px -8px rgba(245, 245, 247, 0.4);
+}
+
+.outlineDark {
+  border-color: var(--border-dark-strong);
+  color: var(--frost-100);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.outlineDark:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+/* Ghost — minimal, text-only with underline reveal */
+
+.ghost {
+  padding: 8px 4px;
+  border-radius: 0;
+  color: var(--ink-900);
+}
+
+.ghost::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--speed) var(--ease-out);
+}
+
+.ghost:hover::after {
+  transform: scaleX(1);
+}
+
+.ghost:hover {
+  transform: none;
+  color: var(--accent-indigo);
+}

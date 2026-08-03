@@ -1,0 +1,117 @@
+.ecosystem {
+  background: var(--void-950);
+}
+
+/* ---------- Bento grid ---------- */
+
+.bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  padding: clamp(28px, 3.5vw, 40px);
+  border-radius: var(--r-xl);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--border-dark);
+  transition:
+    transform var(--speed) var(--ease-premium),
+    border-color var(--speed) ease,
+    box-shadow var(--speed) var(--ease-premium);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-dark-strong);
+  box-shadow: var(--shadow-dark-card);
+}
+
+.cardNumber {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+}
+
+.card h3 {
+  margin-top: 18px;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--frost-100);
+}
+
+.cardSubtitle {
+  margin-top: 12px;
+  color: var(--accent-violet);
+}
+
+.cardText {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--frost-300);
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.tagList li {
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-dark-strong);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--frost-100);
+}
+
+.contacts {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.contactsLabel {
+  color: var(--accent-indigo);
+}
+
+.contacts ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 12px;
+}
+
+.contactName {
+  display: block;
+  font-weight: 600;
+  color: var(--frost-100);
+}
+
+.contactTitle {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--frost-500);
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 860px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cardFeatured {
+    grid-column: span 2;
+  }
+
+  .cardFeatured .cardText {
+    max-width: 640px;
+  }
+}

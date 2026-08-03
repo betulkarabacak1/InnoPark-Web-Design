@@ -1,0 +1,80 @@
+.header {
+  max-width: 680px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ---------- Pill eyebrow ---------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 7px 16px 7px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-light-strong);
+  color: var(--ink-600);
+}
+
+.center .pill {
+  justify-content: center;
+}
+
+.pill .caps + .caps::before {
+  content: '·';
+  margin-right: 10px;
+  color: var(--ink-400);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gradient-signature);
+  flex-shrink: 0;
+}
+
+/* ---------- Title & description ---------- */
+
+.title {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-900);
+}
+
+.description {
+  margin-top: clamp(16px, 2.5vw, 24px);
+  max-width: 560px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink-600);
+}
+
+.center .description {
+  margin-inline: auto;
+}
+
+/* ---------- Dark grounds ---------- */
+
+.dark .pill {
+  border-color: var(--border-dark-strong);
+  color: var(--frost-300);
+}
+
+.dark .pill .caps + .caps::before {
+  color: var(--frost-500);
+}
+
+.dark .title {
+  color: var(--frost-100);
+}
+
+.dark .description {
+  color: var(--frost-300);
+}

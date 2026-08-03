@@ -1,0 +1,21 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  transition: opacity var(--speed-fast) ease;
+}
+
+.logo:hover {
+  opacity: 0.75;
+}
+
+.markLight,
+.markDark {
+  height: clamp(34px, 4vw, 42px);
+  width: auto;
+}
+
+/* The published mark is dark-ink-on-transparent; brighten it for navy grounds. */
+.markDark {
+  filter: brightness(0) saturate(100%) invert(96%) sepia(6%) saturate(233%) hue-rotate(346deg)
+    brightness(104%) contrast(96%);
+}

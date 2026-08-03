@@ -1,0 +1,287 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(36px, 5vw, 56px);
+  align-items: start;
+}
+
+/* ---------- Image + partner badges ---------- */
+
+.imageColumn {
+  position: relative;
+}
+
+.imageFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card-lift);
+}
+
+.imageFrame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform var(--speed-slow) var(--ease-premium);
+}
+
+.imageColumn:hover .imageFrame img {
+  transform: scale(1.03);
+}
+
+.badges {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.badges li {
+  padding: 13px 18px;
+  border-radius: var(--r-md);
+  background: var(--mist-50);
+  border: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-600);
+}
+
+/* ---------- Narrative ---------- */
+
+.narrative {
+  max-width: 620px;
+}
+
+.leadParagraph {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--ink-900);
+}
+
+.paragraph {
+  margin-top: 20px;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ink-600);
+}
+
+/* ---------- Farkımız — bento cards ---------- */
+
+.blockLabel {
+  color: var(--accent-indigo);
+}
+
+.differenceBlock {
+  margin-top: clamp(56px, 7vw, 88px);
+}
+
+.differenceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.differenceCard {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 26px;
+  border-radius: var(--r-md);
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--speed) var(--ease-premium),
+    box-shadow var(--speed) var(--ease-premium),
+    border-color var(--speed) ease;
+}
+
+.differenceCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-lift);
+  border-color: var(--border-light-strong);
+}
+
+.differenceNumber {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-indigo);
+}
+
+.differenceCard p {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+  line-height: 1.4;
+}
+
+/* ---------- Başarılarımız ---------- */
+
+.achievements {
+  margin-top: clamp(32px, 4vw, 44px);
+  padding: clamp(28px, 3.5vw, 40px);
+  border-radius: var(--r-lg);
+  background: var(--void-950);
+}
+
+.achievements .blockLabel {
+  color: var(--accent-cyan);
+}
+
+.achievementsIntro {
+  margin-top: 16px;
+  max-width: 640px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--frost-300);
+}
+
+.achievementsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.achievementsList li {
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-dark-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+}
+
+/* ---------- Devamını Oku toggle ---------- */
+
+.expandToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(32px, 4vw, 44px);
+  padding: 12px 20px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-light-strong);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  transition:
+    color var(--speed-fast) ease,
+    border-color var(--speed-fast) ease,
+    background-color var(--speed-fast) ease;
+}
+
+.expandToggle:hover {
+  color: var(--accent-indigo);
+  border-color: var(--accent-indigo);
+  background: var(--mist-50);
+}
+
+.expandIcon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+}
+
+.expandIcon::before,
+.expandIcon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.expandIcon::after {
+  transform: rotate(90deg);
+  transition: transform var(--speed) var(--ease-out);
+}
+
+.expandIconOpen::after {
+  transform: rotate(0deg);
+}
+
+/* ---------- Expanded panel ---------- */
+
+.expandPanel {
+  overflow: hidden;
+}
+
+.expandInner {
+  max-width: 780px;
+  padding-top: clamp(32px, 4vw, 44px);
+}
+
+.subheading {
+  margin-top: clamp(32px, 4vw, 44px);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.subheading:first-child {
+  margin-top: 0;
+}
+
+.principlesList {
+  margin-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.principlesList li {
+  display: flex;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.principleNumber {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-indigo);
+}
+
+.principlesList p {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--ink-600);
+}
+
+.fullLink {
+  display: inline-block;
+  margin-top: clamp(24px, 3vw, 32px);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-indigo);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: color var(--speed-fast) ease;
+}
+
+.fullLink:hover {
+  color: var(--accent-violet);
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 640px) {
+  .differenceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(48px, 6vw, 72px);
+  }
+}

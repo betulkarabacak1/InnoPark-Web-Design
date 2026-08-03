@@ -1,0 +1,70 @@
+.brands {
+  background: var(--white);
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.stamp {
+  position: relative;
+}
+
+.stampLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(28px, 3.5vw, 40px) 20px;
+  height: 100%;
+  border-radius: var(--r-lg);
+  background: var(--mist-50);
+  border: 1px solid var(--border-light);
+  text-align: center;
+  transition:
+    transform var(--speed) var(--ease-premium),
+    box-shadow var(--speed) var(--ease-premium),
+    border-color var(--speed) ease,
+    background-color var(--speed) ease;
+}
+
+.stampLink:hover {
+  transform: translateY(-6px);
+  background: var(--white);
+  border-color: var(--accent-indigo);
+  box-shadow: var(--glow-indigo);
+}
+
+.stampLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+}
+
+.stampLogo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.stampName {
+  font-size: clamp(0.9rem, 1.3vw, 1rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+}
+
+@media (min-width: 640px) {
+  .wall {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .wall {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

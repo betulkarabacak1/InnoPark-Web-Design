@@ -1,0 +1,250 @@
+/* ==================================================================
+   InnoPark — premium technology site redesign
+   Design system: deep navy surfaces (Primary Background / Surface /
+   Secondary Surface), a restrained violet → cyan accent used sparingly,
+   Inter display type with JetBrains Mono accents, large radii, soft
+   shadows, generous whitespace. Content is the real InnoPark site's;
+   this file only redesigns how it is presented.
+   ================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Surfaces — dark (Primary Background / Surface / Secondary Surface) */
+  --void-950: #071b34;
+  --void-900: #071b34;
+  --void-800: #0f2747;
+  --void-700: #163a63;
+
+  /* Surfaces — light */
+  --white: #ffffff;
+  --mist-50: #f5f7fa;
+  --mist-100: #eaeff5;
+
+  /* Text */
+  --ink-900: #071b34;
+  --ink-600: #48607d;
+  --ink-400: #8496ac;
+  --frost-100: #ffffff;
+  --frost-300: rgba(255, 255, 255, 0.72);
+  --frost-500: rgba(255, 255, 255, 0.46);
+
+  /* Accent — violet → cyan, used sparingly */
+  --accent-indigo: #6d5dfb;
+  --accent-violet: #6d5dfb;
+  --accent-cyan: #27d3d8;
+  --success: #46c37b;
+  --gradient-signature: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-cyan) 100%);
+  --gradient-signature-soft: linear-gradient(135deg, rgba(109, 93, 251, 0.14), rgba(39, 211, 216, 0.12));
+
+  /* Borders */
+  --border-dark: rgba(255, 255, 255, 0.09);
+  --border-dark-strong: rgba(255, 255, 255, 0.17);
+  --border-light: rgba(7, 27, 52, 0.08);
+  --border-light-strong: rgba(7, 27, 52, 0.14);
+
+  /* Radius */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 34px;
+  --r-pill: 999px;
+
+  /* Shadow / glow */
+  --shadow-card: 0 1px 1px rgba(7, 27, 52, 0.03), 0 12px 32px rgba(7, 27, 52, 0.06);
+  --shadow-card-lift: 0 1px 1px rgba(7, 27, 52, 0.04), 0 28px 64px -12px rgba(7, 27, 52, 0.16);
+  --shadow-dark-card: 0 1px 1px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --glow-indigo: 0 0 0 1px rgba(109, 93, 251, 0.32), 0 24px 60px -14px rgba(109, 93, 251, 0.45);
+  --glow-cyan: 0 0 0 1px rgba(39, 211, 216, 0.28), 0 24px 60px -14px rgba(39, 211, 216, 0.4);
+
+  /* Layout */
+  --container: 1280px;
+  --gutter: clamp(20px, 5vw, 80px);
+  --section-pad: clamp(72px, 9vw, 152px);
+  --nav-height: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-premium: cubic-bezier(0.19, 1, 0.22, 1);
+  --speed-fast: 0.18s;
+  --speed: 0.32s;
+  --speed-slow: 0.7s;
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 20px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-900);
+  background-color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ---------- Grain — a whisper of texture on dark surfaces ---------- */
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+::selection {
+  background: var(--accent-indigo);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-indigo);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Layout primitives ---------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+/* ---------- Mono label — the system's small UI voice ---------- */
+
+.caps {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Gradient text utility ---------- */
+
+.gradientText {
+  background: var(--gradient-signature);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- Accessibility helpers ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: var(--r-sm);
+  background: var(--void-900);
+  color: var(--frost-100);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(-84px);
+  transition: transform var(--speed) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

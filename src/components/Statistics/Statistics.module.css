@@ -1,0 +1,205 @@
+.statistics {
+  position: relative;
+  padding-bottom: clamp(72px, 9vw, 128px);
+  background: var(--void-950);
+  overflow: hidden;
+}
+
+/* ---------- Ticker ---------- */
+
+.ticker {
+  border-bottom: 1px solid var(--border-dark);
+  margin-bottom: clamp(56px, 7vw, 88px);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 30s linear infinite;
+}
+
+@keyframes tickerScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tickerList {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tickerItem {
+  padding: 16px clamp(20px, 3vw, 32px);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: var(--frost-500);
+  border-right: 1px solid var(--border-dark);
+}
+
+/* ---------- Bento stat cards ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.stat {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.5vw, 40px);
+  background: var(--void-900);
+  transition: background-color var(--speed) ease;
+}
+
+.stat:hover {
+  background: var(--void-800);
+}
+
+.ghost {
+  position: absolute;
+  bottom: -0.3em;
+  right: -0.05em;
+  font-size: clamp(4rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-dark-strong);
+  pointer-events: none;
+  user-select: none;
+}
+
+.statIndex {
+  position: relative;
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+}
+
+.value {
+  position: relative;
+  margin-top: 18px;
+  font-size: clamp(2.4rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: var(--gradient-signature);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  position: relative;
+  display: block;
+  margin-top: 12px;
+  color: var(--frost-500);
+}
+
+/* ---------- Sector breakdown ---------- */
+
+.sectorBlock {
+  margin-top: clamp(56px, 7vw, 88px);
+}
+
+.sectorHeading {
+  color: var(--accent-cyan);
+}
+
+.sectorBar {
+  display: flex;
+  height: 10px;
+  margin-top: 22px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.sectorSegment {
+  height: 100%;
+  transition: transform var(--speed) var(--ease-out);
+}
+
+.sectorSegment:hover {
+  transform: scaleY(1.6);
+}
+
+.sectorLegend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 28px;
+  margin-top: 26px;
+}
+
+.sectorLegend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--frost-300);
+}
+
+.sectorDot {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.sectorValue {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  color: var(--frost-100);
+}
+
+/* ---------- Footnote ---------- */
+
+.footnote {
+  margin-top: clamp(32px, 4vw, 44px);
+}
+
+.footnote a {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: color var(--speed-fast) ease;
+}
+
+.footnote a:hover {
+  color: var(--accent-indigo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack {
+    animation: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sectorLegend {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1060px) {
+  .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
