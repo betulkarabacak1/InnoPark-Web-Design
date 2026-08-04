@@ -60,3 +60,18 @@ src/
 Each component folder pairs a `.jsx` file with its `.module.css`, and every component
 has a **default export**. Section content lives in `src/data/`, so copy changes never
 touch component code.
+
+## Ekran Görüntüleri
+
+| | |
+|---|---|
+| ![Hakkımızda](ekran-goruntuleri/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-08-03%20141721.png) | ![Ekibimiz — öne çıkan kart](ekran-goruntuleri/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-08-03%20141808.png) |
+| Hakkımızda | Ekibimiz — öne çıkan kart |
+| ![Ekibimiz — ekip ızgarası](ekran-goruntuleri/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-08-03%20141827.png) | ![Ekosistem — bento kartı](ekran-goruntuleri/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-08-03%20141852.png) |
+| Ekibimiz — ekip ızgarası | Ekosistem — bento kartı |
+| ![Markalarımız](ekran-goruntuleri/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-08-03%20141907.png) | ![Firmalarımız](ekran-goruntuleri/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-08-03%20141919.png) |
+| Markalarımız | Firmalarımız |
+| ![Çözüm Ortaklarımız](ekran-goruntuleri/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-08-03%20141930.png) | ![Etkinlikler — öne çıkan kart](ekran-goruntuleri/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-08-03%20141941.png) |
+| Çözüm Ortaklarımız | Etkinlikler — öne çıkan kart |
+| ![Etkinlikler — ızgara](ekran-goruntuleri/Ekran%20g%C3%B6r%C3%BCnt%C3%BCs%C3%BC%202026-08-03%20144842.png) | |
+| Etkinlikler — ızgara | |
