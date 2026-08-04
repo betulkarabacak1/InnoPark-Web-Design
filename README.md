@@ -1,4 +1,4 @@
-# InnoPark — Selçuklu Devresi
+# InnoPark Web Design
 
 A redesign concept for **InnoPark**, an innovation & technology park, built on the
 geometric order of Anatolian Seljuk art. The *sekiz köşeli yıldız* — the eight-pointed
